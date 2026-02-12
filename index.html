@@ -2,265 +2,112 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Painel Gerencial | Nadir</title>
+<title>Painel Gerencial | Nadir - Enterprise Edition</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <style>
-    :root {
-        --primary: #38bdf8;
-        --accent: #fb923c;
-        --bg-dark: #020617;
-        --card-dark: #0f172a;
-        --text-light: #f8fafc;
-        --danger: #ef4444;
-        --success: #22c55e;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-light); overflow: hidden; }
-
-    /* SPLASH SCREEN */
-    #splash-screen {
-        position: fixed; inset: 0;
-        background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-        display: flex; flex-direction: column; justify-content: center; align-items: center;
-        z-index: 9999; transition: opacity 0.8s ease-out, visibility 0.8s;
-    }
-    .splash-main-title { font-size: 48px; font-weight: 800; letter-spacing: -1px; color: #ffffff; margin-bottom: 2px; }
-    .splash-nadir-title { font-size: 32px; font-weight: 800; letter-spacing: 2px; color: #94a3b8; margin-bottom: 30px; }
-    .splash-nadir-title span { color: var(--accent); }
-    .loader-container { width: 280px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; position: relative; }
-    .loader-bar { position: absolute; height: 100%; width: 0%; background: var(--primary); box-shadow: 0 0 15px var(--primary); animation: progress 3s forwards cubic-bezier(0.1, 0.5, 0.5, 1); }
-
-    @keyframes progress { 0% { width: 0%; } 100% { width: 100%; } }
-
-    /* SIDEBAR */
-    .sidebar {
-        width: 260px; height: 100vh; background: #020617;
-        padding: 20px; position: fixed; transition: 0.4s; z-index: 10;
-        border-right: 1px solid #1e293b; display: flex; flex-direction: column;
-    }
-    .sidebar.hidden { transform: translateX(-100%); }
-    .logo { display: flex; align-items: center; font-size: 28px; font-weight: 800; margin-bottom: 25px; }
-    .logo .n-letra { color: #ffffff; }
-    .logo .ponto { color: var(--accent); }
-    .logo .text { font-size: 16px; font-weight: 500; color: #cbd5f5; margin-left: 10px; }
-
-    .menu { flex-grow: 1; overflow-y: auto; padding-right: 5px; }
-    .menu::-webkit-scrollbar { width: 4px; }
-    .menu::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-    
-    .menu button, .controls button, .support-btn {
-        width: 100%; padding: 11px; margin-bottom: 8px; border: none;
-        border-radius: 10px; background: #1e293b; color: #fff;
-        cursor: pointer; font-size: 13px; transition: 0.3s; text-align: left;
-    }
-    .menu button:hover { background: #2563eb; transform: translateX(5px); }
-
-    .quote-container { margin: 15px 0; padding: 15px; background: rgba(56, 189, 248, 0.07); border-left: 3px solid var(--accent); border-radius: 4px; min-height: 80px; }
-    .quote-text { font-size: 11px; font-style: italic; color: #cbd5e1; line-height: 1.4; }
-
-    .controls { border-top: 1px solid #1e293b; padding-top: 15px; margin-bottom: 10px; }
-    .btn-action { background: var(--accent) !important; color: #000 !important; font-weight: bold; text-align: center !important; }
-    .support-btn { background: #0f172a; border: 1px solid #1e293b; color: #94a3b8; font-size: 10px; text-decoration: none; display: flex; align-items: center; justify-content: center; }
-
-    /* MAIN AREA */
-    .main { margin-left: 260px; height: 100vh; transition: 0.4s; }
-    .main.full { margin-left: 0; }
-    .topbar { height: 65px; background: #020617; display: flex; align-items: center; justify-content: space-between; padding: 0 25px; border-bottom: 1px solid #1e293b; }
-    
-    .greeting-area { font-size: 18px; color: #f1f5f9; display: flex; align-items: center; gap: 8px; }
-    .greeting-area span { color: var(--primary); font-weight: 800; }
-
-    .clock-area { display: flex; align-items: center; gap: 15px; }
-    .status-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94a3b8; background: #0f172a; padding: 5px 12px; border-radius: 20px; border: 1px solid #1e293b; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .online { background: var(--success); box-shadow: 0 0 8px var(--success); }
-    .offline { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-
-    iframe { width: 100%; height: calc(100vh - 65px); border: none; }
-
-    .tv-exit {
-        position: fixed; top: 15px; right: 15px; padding: 10px 16px;
-        background: rgba(2,6,23,0.85); color: #fff; border-radius: 20px;
-        border: 1px solid var(--accent); font-size: 13px; cursor: pointer;
-        display: none; z-index: 20;
-    }
+:root{
+ --primary:#38bdf8;--accent:#fb923c;--bg-dark:#020617;--card-dark:#0f172a;--text-light:#f8fafc;--danger:#ef4444;--success:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:var(--bg-dark);color:var(--text-light);overflow:hidden}
+#splash-screen{position:fixed;inset:0;background:radial-gradient(circle at center,#0f172a 0%,#020617 100%);display:flex;justify-content:center;align-items:center;z-index:9999;transition:.8s}
+.splash-content{text-align:center}
+.splash-main-title{font-size:48px;font-weight:800;color:#fff}
+.splash-nadir-title{font-size:32px;font-weight:800;letter-spacing:2px;color:#94a3b8;margin:20px 0}
+.loader-container{width:280px;height:3px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.loader-bar{height:100%;width:0;background:var(--primary);animation:progress 3s forwards}
+@keyframes progress{to{width:100%}}
+.sidebar{width:260px;height:100vh;background:#020617;padding:20px;position:fixed;border-right:1px solid #1e293b;display:flex;flex-direction:column;transition:.4s}
+.sidebar.hidden{transform:translateX(-100%)}
+.logo{font-size:26px;font-weight:800;margin-bottom:20px}
+.menu{flex:1;overflow-y:auto}
+.menu button,.controls button{width:100%;padding:10px;margin-bottom:8px;border:none;border-radius:10px;background:#1e293b;color:#fff;cursor:pointer;transition:.3s;text-align:left}
+.menu button:hover{background:#2563eb;transform:translateX(5px)}
+.controls{border-top:1px solid #1e293b;padding-top:10px}
+.main{margin-left:260px;height:100vh;transition:.4s}
+.main.full{margin-left:0}
+.topbar{height:65px;background:#020617;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #1e293b}
+.greeting-area{display:flex;align-items:center;gap:6px}
+iframe{width:100%;height:calc(100vh - 65px);border:none}
+.tv-exit{position:fixed;top:15px;right:15px;padding:10px 16px;background:rgba(2,6,23,.85);border:1px solid var(--accent);border-radius:20px;display:none;cursor:pointer;z-index:50}
 </style>
 </head>
-
 <body>
-
-<div id="splash-screen">
-    <div class="splash-content">
-        <div class="splash-main-title">Painel Gerencial</div>
-        <div class="splash-nadir-title">NADIR<span>.</span></div>
-        <div class="loader-container"><div class="loader-bar"></div></div>
-    </div>
-</div>
+<div id="splash-screen"><div class="splash-content"><div class="splash-main-title">Painel Gerencial</div><div class="splash-nadir-title">NADIR<span style="color:#fb923c">.</span></div><div class="loader-container"><div class="loader-bar"></div></div></div></div>
 
 <div class="sidebar" id="sidebar">
-    <div class="logo">
-        <span class="n-letra">N</span><span class="ponto">.</span>
-        <span class="text">Expedição</span>
-    </div>
-
-    <div class="menu">
-        <button onclick="manualLoad(0)">1️⃣ Reunião Diária</button>
-        <button onclick="manualLoad(1)">2️⃣ Reabastecimento</button>
-        <button onclick="manualLoad(2)">3️⃣ Resultado Mensal</button>
-        <button onclick="manualLoad(3)">4️⃣ Fila Online</button>
-        <button onclick="manualLoad(4)">5️⃣ Mapa de Reclamações</button>
-        <button onclick="manualLoad(5)">6️⃣ Autonomia Empilhadeira</button>
-        <button onclick="manualLoad(6)">7️⃣ Acompanhamento Atrasos</button>
-    </div>
-
-    <div class="quote-container">
-        <p class="quote-text" id="quote-display">Carregando inspiração...</p>
-    </div>
-
-    <div class="controls">
-        <button class="btn-action" onclick="startRotation()">▶ INICIAR ROTAÇÃO</button>
-        <button onclick="stopRotation()">⏹ Parar Rotação</button>
-        <button onclick="toggleTV()">📺 Modo TV</button>
-        <button onclick="refreshIframe()">🔄 Recarregar Dados</button>
-    </div>
-
-    <a href="mailto:carlos.souza@nadir.com.br?subject=Suporte - Painel Gerencial" class="support-btn">
-        ✉ Suporte: Carlos Souza
-    </a>
+ <div class="logo">N. Expedição</div>
+ <div class="menu">
+  <button onclick="smartLoad(0)">1️⃣ Reunião Diária</button>
+  <button onclick="smartLoad(1)">2️⃣ Reabastecimento</button>
+  <button onclick="smartLoad(2)">3️⃣ Resultado Mensal</button>
+  <button onclick="smartLoad(3)">4️⃣ Fila Online</button>
+  <button onclick="smartLoad(4)">5️⃣ Mapa Reclamações</button>
+  <button onclick="smartLoad(5)">6️⃣ Autonomia Empilhadeira</button>
+  <button onclick="smartLoad(6)">7️⃣ Atrasos</button>
+ </div>
+ <div class="controls">
+  <button onclick="prevPanel()">⏮ Anterior</button>
+  <button onclick="nextPanel()">⏭ Próximo</button>
+  <button onclick="setRotationTime(10)">⏱ 10s</button>
+  <button onclick="setRotationTime(30)">⏱ 30s</button>
+  <button onclick="setRotationTime(60)">⏱ 60s</button>
+  <button onclick="startRotation()">▶ Iniciar Rotação</button>
+  <button onclick="stopRotation()">⏹ Parar</button>
+  <button onclick="toggleTV()">📺 Modo TV</button>
+ </div>
 </div>
 
 <div class="main" id="main">
-    <div class="topbar">
-        <div class="greeting-area" id="greeting-box">
-            Olá <span>Alessandra</span>, <div id="greeting-text"></div> <div id="greeting-icon"></div>
-        </div>
-        <div class="clock-area">
-            <div id="timer" style="font-size: 14px; color: var(--accent); font-weight: bold;">Rotação: OFF</div>
-            <div class="status-badge">
-                <div id="online-status" class="status-dot online"></div>
-                <span id="status-text">ONLINE</span>
-            </div>
-            <div id="clock" style="font-size: 15px; color: #e5e7eb; margin-left: 10px; font-weight: 500;"></div>
-        </div>
-    </div>
-    <iframe id="report"></iframe>
+ <div class="topbar">
+  <div class="greeting-area">Painel Gerencial Corporativo</div>
+  <div id="timer">Rotação: OFF</div>
+ </div>
+ <iframe id="report"></iframe>
 </div>
-
 <div class="tv-exit" id="tvExit" onclick="exitTV()">⏏ Sair do Modo TV</div>
 
 <script>
-    // LISTA DE FRASES (LOGÍSTICA + ENGRAÇADAS)
-    const quotes = [
-        // LOGÍSTICA (50)
-        "Onde o cliente vê um produto, nós vemos uma jornada.", "Inventário batendo é música para os ouvidos.", "Logística: a arte de levar o que é necessário para onde é preciso.", "Eficiência na expedição é o cartão de visitas da empresa.", "Um armazém organizado economiza mais que dinheiro: economiza tempo.", "A pressa é inimiga da perfeição, mas o atraso é inimigo do contrato.", "O estoque é o pulmão da nossa operação.", "Rastreabilidade não é luxo, é obrigação.", "Na logística, o impossível apenas demora um pouco mais de planejamento.", "Carga bem estivada é segurança garantida.", "A logística ganha o jogo, mas a equipe ganha o campeonato.", "A melhor rota nem sempre é a mais curta, mas a mais inteligente.", "Documentação em dia evita dor de cabeça no pátio.", "Picking rápido, cliente feliz.", "Logística reversa também é oportunidade de encantar.", "O sucesso da entrega começa no recebimento.", "Cada palete conta uma história de produtividade.", "Qualidade Nadir: do forno direto para o caminhão.", "Segurança no trabalho não é opcional na expedição.", "Otimizar processos é o nosso combustível diário.", "A logística é invisível quando funciona, mas heróica quando resolve problemas.", "Se o fluxo parar, o mundo para.", "Inovação é o caminho para uma logística 4.0.", "Foco no FIFO: o primeiro que entra é o primeiro que sai.", "Cross-docking: agilidade que transforma o mercado.", "O frete mais caro é aquele que atrasa.", "No pátio, atenção redobrada salva vidas.", "Empilhadeiras em dia, operação sem agonia.", "Indicadores não mentem: acompanhe seu desempenho.", "Logística é o sistema nervoso da economia.", "Planejamento é a bússola do nosso armazém.", "Cada minuto no carregamento reflete na ponta final.", "Ocupação de carga é inteligência financeira.", "Equipe alinhada, meta alcançada.", "Logística: superando barreiras geográficas todos os dias.", "A conferência é o filtro da nossa excelência.", "Sem logística, o comércio é apenas um desejo.", "Flexibilidade é a alma do operador logístico.", "Otimização de rotas: menos KM, mais eficiência.", "Zero avaria: nossa meta constante.", "Sustentabilidade também se faz com logística verde.", "O armazém é o nosso templo de organização.", "Trabalho em equipe: o motor da nossa expedição.", "Resiliência é saber lidar com o imprevisto na estrada.", "Prazos foram feitos para serem cumpridos com folga.", "O detalhe na etiqueta evita o erro na entrega.", "Automação e pessoas: a dupla perfeita na Nadir.", "Logística é conectar pontos e realizar sonhos.", "Excelência é o padrão da nossa carga.", "A logística move o Brasil, e nós movemos a Nadir.",
-        
-        // ENGRAÇADAS / TRABALHO (50)
-        "Meu trabalho é tão secreto que nem eu sei o que estou fazendo.", "Estado civil: em um relacionamento sério com a hora do almoço.", "Trabalhe duro até que seus vizinhos achem que você vende drogas.", "O café é o combustível que me impede de falar o que não devo.", "Segunda-feira é o castigo por termos sido felizes no domingo.", "O dia tem 24 horas, mas 12 eu passo tentando entender o sistema.", "Sorte do dia: hoje ninguém pediu para eu 'dar uma olhadinha'.", "Meu computador está igual a mim: lento e precisando de um café.", "Reunião: o lugar onde a gente joga tempo fora coletivamente.", "O salário é igual menstruação: vem uma vez por mês e dura poucos dias.", "Eu não sou preguiçoso, estou em modo de economia de energia.", "Deveria ganhar insalubridade por aguentar certas piadas no rádio.", "O 'tá chegando' da logística é um conceito muito relativo.", "Trabalho em equipe significa que eu posso culpar outra pessoa.", "Se o plano A falhar, lembre-se que o alfabeto tem mais 25 letras.", "O único lugar onde o sucesso vem antes do trabalho é no dicionário.", "Minha paciência é igual a sinal de Wi-Fi no estoque: oscila muito.", "Sextou! Ou como dizemos na logística: 'falta pouco pro plantão'.", "Não deixe para amanhã o que você pode delegar hoje.", "A vida é o que acontece enquanto você espera o sistema carregar.", "Quem cedo madruga, fica com sono o dia inteiro.", "Não discuta com o chefe, o Google ele não é, mas ele manda.", "O erro é humano, mas para estragar tudo precisa de um sistema novo.", "Tudo o que eu preciso é de umas férias de 6 meses, duas vezes por ano.", "O estoque está igual meu coração: cheio de coisa que eu não uso.", "Se trabalho desse saúde, o hospital era uma academia.", "Foco, força e... cadê o café?", "Minha meta é ser tão rico que eu não precise nem olhar o contracheque.", "O sistema caiu? Que pena, vou ter que tomar um café enquanto volta.", "A logística ensina que tudo passa, inclusive a raiva do atraso.", "Existem duas formas de fazer as coisas: a minha e a errada.", "No meu currículo, 'flexibilidade' significa que eu não infartei ainda.", "Eu amo meu trabalho, especialmente quando é feriado.", "Sabe o que combina com segunda-feira? Sábado.", "A pressa é sua, o sistema é do TI.", "Estou aceitando doações de paciência e Pix.", "Minha vida é um constante 'conforme conversamos por e-mail'.", "O estresse do dia a dia me consome, mas o café me reconstrói.", "Não sou reclamão, sou um auditor de defeitos alheios.", "Mente vazia é oficina de... onde eu estava mesmo?", "Procrastinar é a arte de manter a rotina emocionante.", "O 'urgente' de hoje é o 'esqueci de pedir' de ontem.", "Status: esperando o milagre do sistema rápido.", "Um dia a gente ri disso tudo, mas hoje a gente só quer chorar.", "Logística é a arte de mover coisas que ninguém sabe onde estão.", "Se o frete é grátis, o estoque é infinito (na cabeça do cliente).", "A lei da gravidade no armazém é implacável: se cair, quebra.", "O inventor do 'ASAP' não sabia o que era um pátio cheio.", "Trabalho duro, porque a loteria ainda não colaborou.", "Tudo passa, nem que seja por cima de você."
-    ];
+let rotationTime=30000,index=0,interval=null,lastLoadTime=Date.now(),failoverIndex=0,lastSrc="";
+const iframe=document.getElementById("report"),timerLabel=document.getElementById("timer");
 
-    const reportData = [
-        { name: "Reuniao Diaria", id: "3383761e-95a1-46f5-8651-2a646048a357", tabs: ["a9da095f228b4ac08eb4", "69ca15d2b8306b88d604"] },
-        { name: "Reabastecimento", id: "b9e175dd-3ff3-4b61-a18d-14aa73b3da15", tabs: [] },
-        { name: "Resultado Mensal", id: "e494067a-766e-4969-9da1-9a20f8aead18", tabs: ["bc32ba670d53d1c01202", "ReportSection31e2bf85bd219ba7e6ba", "ReportSection9461e84ea8da06e1a8a4", "ReportSection419b8c71850746bcf7e8", "ReportSection9ea3d7dad1809eec0e93", "ReportSection682eeaf0f10646f790e0"] },
-        { name: "Fila Online", id: "72d50113-cef5-4090-8863-3c298316b355", tabs: [] },
-        { name: "Mapa de Reclamações", id: "273354ca-fc99-4dfc-a1d3-2a5fb6e1c411&ctid=00dc7aea-54cb-4612-b935-503f5544df37", tabs: [] },
-        { name: "Autonomia Empilhadeira", id: "b38a0f19-eb84-445f-b781-c3ea13beab8f&ctid=00dc7aea-54cb-4612-b935-503f5544df37", tabs: [] },
-        { name: "Acompanhamento Atrasos", id: "c4ec8632-aea3-4497-a1c6-40c41ad44c3e&ctid=00dc7aea-54cb-4612-b935-503f5544df37", tabs: [] }
-    ];
+const reports=[
+ ["https://app.powerbi.com/reportEmbed?reportId=3383761e-95a1-46f5-8651-2a646048a357&autoAuth=true"],
+ ["https://app.powerbi.com/reportEmbed?reportId=b9e175dd-3ff3-4b61-a18d-14aa73b3da15&autoAuth=true"],
+ ["https://app.powerbi.com/reportEmbed?reportId=0291a553-ea4a-4070-b731-8cf1824cbc0c&autoAuth=true&ctid=00dc7aea-54cb-4612-b935-503f5544df37"],
+ ["https://app.powerbi.com/reportEmbed?reportId=72d50113-cef5-4090-8863-3c298316b355&autoAuth=true"],
+ ["https://app.powerbi.com/reportEmbed?reportId=273354ca-fc99-4dfc-a1d3-2a5fb6e1c411&autoAuth=true&ctid=00dc7aea-54cb-4612-b935-503f5544df37"],
+ ["https://app.powerbi.com/reportEmbed?reportId=b38a0f19-eb84-445f-b781-c3ea13beab8f&autoAuth=true&ctid=00dc7aea-54cb-4612-b935-503f5544df37"],
+ ["https://app.powerbi.com/reportEmbed?reportId=c4ec8632-aea3-4497-a1c6-40c41ad44c3e&autoAuth=true&ctid=00dc7aea-54cb-4612-b935-503f5544df37"]
+];
 
-    let currentReportIdx = 0;
-    let currentTabIdx = 0;
-    let rotationInterval = null;
-    const iframe = document.getElementById("report");
+function smartLoad(i){
+ index=i;failoverIndex=0;
+ const url=reports[i][failoverIndex];
+ if(lastSrc===url) return;
+ iframe.src=url;lastSrc=url;lastLoadTime=Date.now();syncBroadcast();
+}
+function nextPanel(){index=(index+1)%reports.length;smartLoad(index)}
+function prevPanel(){index=(index-1+reports.length)%reports.length;smartLoad(index)}
+function startRotation(){stopRotation();timerLabel.innerText=`Rotação: ${rotationTime/1000}s`;interval=setInterval(nextPanel,rotationTime)}
+function stopRotation(){clearInterval(interval);timerLabel.innerText="Rotação: OFF"}
+function setRotationTime(s){rotationTime=s*1000;startRotation()}
 
-    function updateQuote() {
-        const randomIndex = Math.floor(Math.random() * quotes.length);
-        document.getElementById("quote-display").innerText = `"${quotes[randomIndex]}"`;
-    }
+iframe.onload=()=>{lastLoadTime=Date.now()}
+iframe.onerror=()=>{failoverIndex++;smartLoad(index)}
 
-    function getUrl(reportIdx, tabIdx) {
-        const report = reportData[reportIdx];
-        let url = `https://app.powerbi.com/reportEmbed?reportId=${report.id}&autoAuth=true`;
-        if (report.tabs && report.tabs.length > 0) {
-            url += `&pageName=${report.tabs[tabIdx]}`;
-        }
-        return url;
-    }
+setInterval(()=>{if(Date.now()-lastLoadTime>60000){iframe.src="";setTimeout(()=>smartLoad(index),500)}},5000)
 
-    function applyLoad(rIdx, tIdx) {
-        currentReportIdx = rIdx;
-        currentTabIdx = tIdx;
-        iframe.src = getUrl(rIdx, tIdx);
-        updateQuote(); // Troca a frase sempre que mudar o relatório ou aba
-    }
+function syncBroadcast(){localStorage.setItem("tv-sync",JSON.stringify({index,time:Date.now()}))}
+window.addEventListener("storage",e=>{if(e.key==="tv-sync"){const d=JSON.parse(e.newValue);index=d.index;smartLoad(index)}})
+setInterval(syncBroadcast,5000)
 
-    function manualLoad(index) {
-        stopRotation();
-        applyLoad(index, 0);
-    }
+function toggleTV(){sidebar.classList.toggle("hidden");main.classList.toggle("full");tvExit.style.display=sidebar.classList.contains("hidden")?"block":"none"}
+function exitTV(){sidebar.classList.remove("hidden");main.classList.remove("full");tvExit.style.display="none"}
 
-    function startRotation() {
-        stopRotation();
-        document.getElementById("timer").innerText = `Rotação: 30s`;
-        rotationInterval = setInterval(() => {
-            const report = reportData[currentReportIdx];
-            if (report.tabs && currentTabIdx < report.tabs.length - 1) {
-                currentTabIdx++;
-            } else {
-                currentTabIdx = 0;
-                currentReportIdx = (currentReportIdx + 1) % reportData.length;
-            }
-            applyLoad(currentReportIdx, currentTabIdx);
-        }, 30000);
-    }
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('splash-screen').style.opacity=0;setTimeout(()=>{document.getElementById('splash-screen').style.display='none'},800)},3000);smartLoad(0)})
 
-    function stopRotation() {
-        clearInterval(rotationInterval);
-        document.getElementById("timer").innerText = "Rotação: OFF";
-    }
-
-    function updateGreeting() {
-        const hour = new Date().getHours();
-        const iconDiv = document.getElementById("greeting-icon");
-        const textDiv = document.getElementById("greeting-text");
-        if (hour >= 5 && hour < 12) { iconDiv.innerText = "☀️"; textDiv.innerText = "tenha um bom dia!"; }
-        else if (hour >= 12 && hour < 18) { iconDiv.innerText = "🌤️"; textDiv.innerText = "tenha uma boa tarde!"; }
-        else { iconDiv.innerText = "🌙"; textDiv.innerText = "tenha uma boa noite!"; }
-    }
-
-    function refreshIframe() { applyLoad(currentReportIdx, currentTabIdx); }
-    
-    function toggleTV() {
-        document.getElementById("sidebar").classList.toggle("hidden");
-        document.getElementById("main").classList.toggle("full");
-        document.getElementById("tvExit").style.display = document.getElementById("sidebar").classList.contains("hidden") ? "block" : "none";
-    }
-
-    function exitTV() {
-        document.getElementById("sidebar").classList.remove("hidden");
-        document.getElementById("main").classList.remove("full");
-        document.getElementById("tvExit").style.display = "none";
-    }
-
-    function updateSystemStatus() {
-        document.getElementById("clock").innerText = new Date().toLocaleString("pt-BR");
-        document.getElementById("online-status").className = navigator.onLine ? "status-dot online" : "status-dot offline";
-    }
-
-    window.addEventListener('load', () => {
-        updateGreeting();
-        updateSystemStatus();
-        updateQuote();
-        setInterval(updateSystemStatus, 1000);
-        setTimeout(() => {
-            document.getElementById("splash-screen").style.opacity = '0';
-            setTimeout(() => document.getElementById("splash-screen").style.visibility = 'hidden', 800);
-        }, 3500);
-        applyLoad(0, 0);
-    });
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")nextPanel();if(e.key==="ArrowLeft")prevPanel();if(e.key===" ")startRotation();if(e.key==="Escape")stopRotation()})
 </script>
-
 </body>
 </html>
